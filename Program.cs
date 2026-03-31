@@ -1,8 +1,12 @@
-namespace TP1_Martinez_Waserman;
+﻿namespace Actividad_Diccionarios;
 class Program
 {
+    static Dictionary <string, int> stock = new Dictionary<string, int>();
     static void Main(string[] args)
     {
+        stock.Add("madera", 0);
+        stock.Add("hierro", 0);
+        stock.Add("soga", 0);
         List<string> opciones = new List<string>(){"Ver inventario.", "Actualizar el stock.", "Consumir un recurso.", "Consultar recurso.", "Salir."};
         int cantidadOpciones = opciones.Count;
             int opcionElegida;
@@ -20,25 +24,44 @@ class Program
         {
             if (nElegido != cantidadOpciones)
             {
-                Console.WriteLine("\nla opcion elegida fue " + opciones[nElegido - 1]);
-
-                int dni;
-                string name;
-                double falta;
-                Alumno alumno;
+                Console.WriteLine("\nLa opcion elegida fue " + opciones[nElegido - 1] + ".");
+                string material;
+                int cantidad;
                 switch(nElegido)
                 {
-                    
                     case 1:
+                    foreach(var coso in stock){
+                        Console.WriteLine(coso);
+                    }
                     break;
 
                     case 2:
+                    material = ingresarString("Ingrese el material que quiere agregar stock: ");
+                    cantidad = ingresarInt("Ingrese la cantidad que quiere agregar: ");
+                    if (stock.ContainsKey(material)){
+                        stock[material] += cantidad;
+                    }
+                    else{
+                        stock.Add(material, cantidad);
+                    }
                     break;
 
                     case 3:
+                    material = ingresarString("Ingrese el material que quiere restar stock: ");
+                    cantidad = ingresarInt("Ingrese la cantidad que quiere restar: ");
+                    if (stock.ContainsKey(material) && cantidad < stock[material]){
+                        stock[material] -= cantidad;
+                        if (stock[material] < 5){
+                            Console.WriteLine("Peligro, el stock de " + material + " es muy bajo.");
+                        }
+                    }
                     break;
 
-                    case 4:  
+                    case 4:
+                    material = ingresarString("Ingrese el material que quiere restar stock: ");
+                    if (stock.ContainsKey(material)){
+                        Console.WriteLine("Stock: " + stock[material] + ".");
+                    }
                     break;
                 }
             }
@@ -55,8 +78,12 @@ class Program
         }
     private static int ingresarInt(string v)
         {
+            int numero = 0;
             Console.Write(v);
-            int numero = int.Parse(Console.ReadLine());
+            while(int.TryParse(Console.ReadLine(),out numero) && numero < 0){
+                Console.WriteLine("ingrese los datos correctamente.");
+                Console.Write(v);
+            }
             return numero;
         }
          private static double ingresarDouble(string v)
@@ -68,7 +95,7 @@ class Program
         private static string ingresarString(string v)
         {
             Console.Write(v);
-            string texto = Console.ReadLine().ToUpper();
+            string texto = Console.ReadLine().ToLower();
             return texto;
         }
      private static void MostrarMenu(List<string> opciones, int nSeleccionado, string v)
